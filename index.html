@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedic Kundali Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Header with Spinning Logo ===== -->
+  <header class="site-header">
+    <div class="logo-wrapper">
+      <div class="logo-outer">
+        <!-- Spinning zodiac wheel -->
+        <svg class="logo-ring" viewBox="0 0 120 120" width="96" height="96">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8723a"/>
+              <stop offset="100%" stop-color="#ffa37a"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer ring -->
+          <circle cx="60" cy="60" r="57" fill="none" stroke="url(#ringGrad)" stroke-width="2"/>
+          <!-- Inner ring -->
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#e8723a" stroke-width="1.2" opacity="0.25"/>
+          <!-- 12 divider lines from outer to inner ring -->
+          <g stroke="#e8723a" stroke-width="0.8" opacity="0.3">
+            <line x1="60" y1="3" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="117"/>
+            <line x1="3" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="117" y2="60"/>
+            <line x1="17.3" y1="17.3" x2="28.7" y2="28.7"/><line x1="91.3" y1="91.3" x2="102.7" y2="102.7"/>
+            <line x1="102.7" y1="17.3" x2="91.3" y2="28.7"/><line x1="28.7" y1="91.3" x2="17.3" y2="102.7"/>
+            <line x1="31.5" y1="7.6" x2="37.2" y2="21.5"/><line x1="82.8" y1="98.5" x2="88.5" y2="112.4"/>
+            <line x1="7.6" y1="88.5" x2="21.5" y2="82.8"/><line x1="98.5" y1="37.2" x2="112.4" y2="31.5"/>
+          </g>
+          <!-- 12 zodiac dots on the wheel -->
+          <g fill="#e8723a">
+            <circle cx="60" cy="11.5" r="2.5"/>
+            <circle cx="84" cy="17.8" r="2.5"/>
+            <circle cx="100.5" cy="38" r="2"/>
+            <circle cx="108.5" cy="60" r="2.5"/>
+            <circle cx="100.5" cy="82" r="2"/>
+            <circle cx="84" cy="102.2" r="2.5"/>
+            <circle cx="60" cy="108.5" r="2.5"/>
+            <circle cx="36" cy="102.2" r="2.5"/>
+            <circle cx="19.5" cy="82" r="2"/>
+            <circle cx="11.5" cy="60" r="2.5"/>
+            <circle cx="19.5" cy="38" r="2"/>
+            <circle cx="36" cy="17.8" r="2.5"/>
+          </g>
+          <!-- 12 sign abbreviations between rings -->
+          <g font-size="6.5" fill="#e8723a" text-anchor="middle" dominant-baseline="central" font-family="'DM Sans', sans-serif" font-weight="600" opacity="0.7">
+            <text x="60"   y="30">AR</text>
+            <text x="77.5" y="34">TA</text>
+            <text x="88"   y="46">GE</text>
+            <text x="92"   y="60">CN</text>
+            <text x="88"   y="74">LE</text>
+            <text x="77.5" y="86">VI</text>
+            <text x="60"   y="90">LI</text>
+            <text x="42.5" y="86">SC</text>
+            <text x="32"   y="74">SG</text>
+            <text x="28"   y="60">CP</text>
+            <text x="32"   y="46">AQ</text>
+            <text x="42.5" y="34">PI</text>
+          </g>
+        </svg>
+        <!-- Center sun icon (stays still) -->
+        <div class="logo-center">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="7" fill="none" stroke="#e8723a" stroke-width="2"/>
+            <circle cx="20" cy="20" r="2" fill="#e8723a"/>
+            <g stroke="#e8723a" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+              <line x1="20" y1="4" x2="20" y2="10"/>
+              <line x1="20" y1="30" x2="20" y2="36"/>
+              <line x1="4" y1="20" x2="10" y2="20"/>
+              <line x1="30" y1="20" x2="36" y2="20"/>
+              <line x1="8.7" y1="8.7" x2="12.9" y2="12.9"/>
+              <line x1="27.1" y1="27.1" x2="31.3" y2="31.3"/>
+              <line x1="31.3" y1="8.7" x2="27.1" y2="12.9"/>
+              <line x1="12.9" y1="27.1" x2="8.7" y2="31.3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <h1>Kundali Generator</h1>
+    <p class="subtitle">Generate your Vedic birth chart instantly with precise astronomical calculations</p>
+  </header>
+
+  <!-- ===== Form ===== -->
+  <main>
+    <section class="form-card">
+      <h2 class="form-title">Enter Birth Details</h2>
+
+      <label class="field-label">Date of Birth</label>
+      <div class="picker-row picker-row-3">
+        <select id="dob-day" class="picker"><option value="" disabled selected>Day</option></select>
+        <select id="dob-month" class="picker"><option value="" disabled selected>Month</option></select>
+        <select id="dob-year" class="picker"><option value="" disabled selected>Year</option></select>
+      </div>
+
+      <label class="field-label">Time of Birth</label>
+      <div class="picker-row picker-row-3">
+        <select id="tob-hour" class="picker"><option value="" disabled selected>Hour</option></select>
+        <select id="tob-min" class="picker"><option value="" disabled selected>Min</option></select>
+        <select id="tob-ampm" class="picker">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+
+      <label class="field-label">Place of Birth</label>
+      <div class="city-search-wrapper">
+        <input type="text" id="city" class="text-input" placeholder="Start typing a city..." autocomplete="off" />
+        <div id="city-dropdown" class="city-dropdown"></div>
+      </div>
+
+      <label class="field-label">Timezone</label>
+      <select id="tz-offset" class="picker picker-full"></select>
+
+      <input type="hidden" id="lat" />
+      <input type="hidden" id="lng" />
+
+      <button id="generate-btn" class="btn-generate" type="button">Generate Kundali</button>
+    </section>
+
+    <!-- ===== Results ===== -->
+    <section id="results-section" class="results-section">
+
+      <div id="lucky-card" class="lucky-card">
+        <div class="lucky-block">
+          <h3>Lucky Numbers</h3>
+          <div id="lucky-numbers" class="lucky-numbers"></div>
+        </div>
+        <div class="lucky-divider"></div>
+        <div class="lucky-block">
+          <h3>Lucky Colors</h3>
+          <div id="lucky-colors" class="lucky-colors"></div>
+        </div>
+      </div>
+
+      <!-- Dasha Card -->
+      <div id="dasha-card" class="chart-card dasha-card">
+        <h3 class="chart-heading">Vimshottari Dasha</h3>
+        <div id="dasha-nakshatra" class="dasha-info"></div>
+        <div class="dasha-grid">
+          <div class="dasha-block">
+            <div class="dasha-label">Current Mahadasha</div>
+            <div id="dasha-maha" class="dasha-value"></div>
+            <div id="dasha-maha-dates" class="dasha-dates"></div>
+          </div>
+          <div class="dasha-block">
+            <div class="dasha-label">Current Antardasha</div>
+            <div id="dasha-antar" class="dasha-value"></div>
+            <div id="dasha-antar-dates" class="dasha-dates"></div>
+          </div>
+        </div>
+        <div id="dasha-synopsis" class="dasha-synopsis"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-heading">Lagna Kundali <span>(D1)</span></h3>
+        <div id="chart-d1" class="chart-container"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-heading">Navamsa Kundali <span>(D9)</span></h3>
+        <div id="chart-d9" class="chart-container"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-heading">Chandra Kundali</h3>
+        <div id="chart-chandra" class="chart-container"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-heading">Dasamsa Kundali <span>(D10)</span></h3>
+        <div id="chart-d10" class="chart-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+  <script src="js/astro-calc.js"></script>
+  <script src="js/divisional.js"></script>
+  <script src="js/chart-renderer.js"></script>
+  <script src="js/dasha.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
